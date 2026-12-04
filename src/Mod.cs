@@ -5,6 +5,7 @@ using Unity.Entities;
 using UnityEngine;
 
 [assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 namespace DynamicProduction
 {
@@ -14,7 +15,7 @@ namespace DynamicProduction
         {
             updates.UpdateAt<DynamicProductionSystem>(SystemUpdatePhase.GameSimulation);
             updates.UpdateAt<ProductionStatusUISystem>(SystemUpdatePhase.UIUpdate);
-            Debug.Log("[DynamicProduction] Loaded v1.1.0.");
+            Debug.Log("[DynamicProduction] Loaded v1.2.0.");
         }
 
         public void OnDispose()
