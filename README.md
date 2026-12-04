@@ -4,6 +4,8 @@
 
 Dynamic Production adjusts production multipliers in Cities: Skylines II using the city's measured production and consumption. Open the production button in the upper left to see daily output, daily use and the multiplier actually in effect for each resource. The panel follows the game language and supports Korean, with English as the default for other languages.
 
+For the published version, add Dynamic Production to your active Paradox Mods playset, launch the game and load your city. If you previously installed a local build, use one copy at a time. [Get Dynamic Production on Paradox Mods](https://mods.paradoxplaza.com/mods/170618/Windows)
+
 ## Choosing a multiplier
 
 Each of the ten extracted resources and the industry sector has its own setting. In the **Multiplier** column, select **Auto**, then choose a value from 1× to 5× in steps of 0.25. Changes take effect even while the game is paused. For example, selecting **2×** for cotton changes its button to **Manual 2×**. Other resources continue using their own settings.
@@ -24,7 +26,23 @@ Every 45 minutes of in-game time, the mod reads the daily production and consump
 
 Multipliers stay between 1× and 5×. For ore, coal, stone, oil, grain, vegetables, livestock, cotton, fish and wood, each multiplier applies to that resource's extraction recipe. For industry, the mod adjusts the shared industrial efficiency using totals for processed goods and office products that the city both produces and consumes. The consumption figures follow the game's production panel and cover recorded use. Demand that never resulted in a trade is outside that measure.
 
-A city starts at 1× when first used with the mod. The save includes observations already collected toward the next assessment. When you switch cities or unload the mod, it restores the values it still controls. If Production Master is also loaded, Dynamic Production suspends its adjustments.
+For example, suppose ore is on **Auto** at 1.5×, and each of eight samples reports 80 units produced per 100 consumed. The next target is 1.75×. If production is zero for all eight samples, the target falls to 1.25× from the same starting point. Raising a recipe multiplier requires an existing local producer to have an effect.
+
+## Reading the applied multiplier
+
+**Multiplier** is the requested setting. **Applied** is what the mod can verify on the game's production recipes. Recipes produce whole units. For example, a recipe with a base output of two and a target of 1.25× rounds 2.5 units up to three, so **Applied** shows 1.5×. A dash means the mod could not establish one common value for that row. This can happen when a recipe is unavailable, effective multipliers differ across recipes, or another mod controls the same value.
+
+## Other production mods, saves and removal
+
+Dynamic Production pauses its adjustments and shows a warning if Production Master is loaded. For other mods that edit extraction recipes or the shared industrial efficiency, it checks the current value against the original or its own last change. If those values disagree, Dynamic Production yields control of that entry for the rest of the city session.
+
+A new city starts at 1×. Each save records the manual settings, automatic multipliers and unfinished observation window, so an assessment can continue after reloading. When you switch cities or unload the mod, it restores the recipe and efficiency values it still controls. The mod does not undo goods that companies already produced. To stop using the published version, disable it in the playset before the next launch. For a local build, close the game and remove the `DynamicProduction` folder from `Mods`.
+
+## If the panel is waiting or a value stays unchanged
+
+- If the panel is waiting for statistics, let the simulation advance until the game publishes its production figures. Check whether the panel shows a Production Master warning.
+- If a manual value stays fixed across a six-hour assessment, select **Auto** to resume automatic changes. Automatic values can also stay fixed inside the 90%–120% band or at the 1× and 5× bounds.
+- For a load or recipe issue, search for `[DynamicProduction]` in `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Player.log`. The **City ready** entry reports how many extraction resources the mod resolved and whether city statistics were available at load time.
 
 ## Build, verify and install
 
